@@ -3,6 +3,8 @@
 from cryptography.fernet import Fernet
 import argparse
 import os
+import hmac
+import hashlib
 
 # Parse command-line arguments
 def parse_arguments():
@@ -84,6 +86,18 @@ def decrypt_key(file):
     decrypted_key = cipher.decrypt(encrypted_key)
 
     return decrypted_key.decode()
+
+# Generate HOTP
+def generate_hotp(key, counter):
+    key_bytes = bytes.fromhex(key)
+    counter_bytes = counter.to_bytes(8, byteorder="big")
+    hash_result = hmac.new(key_bytes, counter_bytes, hashlib.sha1).digest()
+    offset = hash_result[-1] & 0x0F
+    selected_bytes = hash_result[offset:offset + 4]
+    number = int.from_bytes(selected_bytes, byteorder="big")
+    number = number & 0x7FFFFFFF
+    otp = number % 1000000
+    return f"{otp:06d}"
 
 # Main function
 def main():
