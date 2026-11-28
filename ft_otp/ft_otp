@@ -5,6 +5,7 @@ import argparse
 import os
 import hmac
 import hashlib
+import time
 
 # Parse command-line arguments
 def parse_arguments():
@@ -99,6 +100,11 @@ def generate_hotp(key, counter):
     otp = number % 1000000
     return f"{otp:06d}"
 
+# Generate TOTP
+def generate_totp(key):
+    counter = int(time.time()) // 30
+    return generate_hotp(key, counter)
+
 # Main function
 def main():
     args = parse_arguments()
@@ -115,7 +121,8 @@ def main():
         key = decrypt_key(args.k)
 
         if key is not None:
-            print("Key successfully decrypted")
+            otp = generate_totp(key)
+            print(otp)
 
     if not args.g and not args.k:
         print("Usage: ./ft_otp [-g FILE] [-k FILE]")
