@@ -9,3 +9,7 @@ RUN apt-get update && apt-get install -y \
 COPY index.html /var/www/html/index.html
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY torrc /etc/tor/torrc
+COPY sshd_config /etc/ssh/sshd_config
+
+RUN useradd -m -s /bin/bash onion \
+    && mkdir -p /run/sshd

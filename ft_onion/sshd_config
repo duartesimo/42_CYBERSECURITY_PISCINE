@@ -1,0 +1,8 @@
+Port 4242
+ListenAddress 127.0.0.1
+
+PermitRootLogin no
+PasswordAuthentication yes
+PermitEmptyPasswords no
+
+AllowUsers onion
