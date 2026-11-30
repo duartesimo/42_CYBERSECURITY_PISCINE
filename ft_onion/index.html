@@ -3,13 +3,131 @@
 
 <head>
   <meta charset="UTF-8">
-  <title>42 Onion Service</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ft_onion | 42 Cybersecurity</title>
+
+  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(ellipse at center, #20102e, #09090f 75%);
+      color: #e0dce8;
+      font-family: monospace;
+    }
+
+    main {
+      max-width: 650px;
+      padding: 40px;
+      text-align: center;
+    }
+
+    .onion {
+      font-size: 150px;
+      margin-bottom: 10px;
+      filter: drop-shadow(0 0 20px #a855f7);
+    }
+
+    h1 {
+      font-size: 56px;
+      color: #c084fc;
+      margin: 10px 0;
+      text-shadow: 0 0 20px #9333ea;
+    }
+
+    .subtitle {
+      color: #93879f;
+      letter-spacing: 3px;
+      font-size: 13px;
+      text-transform: uppercase;
+    }
+
+    .status {
+      color: #4ade80;
+      font-size: 13px;
+      margin: 30px 0;
+    }
+
+    .dot {
+      display: inline-block;
+      width: 8px;
+      height: 8px;
+      background: #4ade80;
+      border-radius: 50%;
+      box-shadow: 0 0 10px #4ade80;
+    }
+
+    p {
+      line-height: 1.8;
+      font-size: 14px;
+      color: #b0a8bd;
+    }
+
+    .services {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-top: 30px;
+    }
+
+    .services span {
+      padding: 10px 15px;
+      border: 1px solid #513269;
+      border-radius: 4px;
+      color: #c084fc;
+      background: #171020;
+    }
+
+    footer {
+      margin-top: 50px;
+      padding-top: 20px;
+      border-top: 1px solid #30243d;
+      font-size: 12px;
+      color: #93879f;
+    }
+  </style>
 </head>
 
 <body>
-  <h1>Welcome to my Onion Service</h1>
-  <p>42 Cybersecurity Piscine</p>
-  <p>This website is hosted using Nginx and the Tor network.</p>
+  <main>
+    <div class="onion">🧅</div>
+
+    <h1>ft_onion</h1>
+
+    <div class="subtitle">
+      42 Cybersecurity Piscine
+    </div>
+
+    <div class="status">
+      <span class="dot"></span>
+      ONION SERVICE ONLINE
+    </div>
+
+    <p>
+      Welcome to my hidden service.
+      This project explores the Tor network and how
+      web services can be made accessible without
+      exposing the server directly to the Internet.
+    </p>
+
+    <div class="services">
+      <span>NGINX :80</span>
+      <span>TOR NETWORK</span>
+      <span>SSH :4242</span>
+      <span>DOCKER</span>
+    </div>
+
+    <footer>
+      ft_onion // 42 Cybersecurity Piscine
+    </footer>
+  </main>
 </body>
 
 </html>
