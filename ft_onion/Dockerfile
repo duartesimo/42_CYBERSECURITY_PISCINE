@@ -13,3 +13,8 @@ COPY sshd_config /etc/ssh/sshd_config
 
 RUN useradd -m -s /bin/bash onion \
     && mkdir -p /run/sshd
+
+COPY start.sh /start.sh
+RUN chmod +x /start.sh
+
+CMD ["/start.sh"]
