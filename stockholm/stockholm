@@ -31,16 +31,17 @@ def parse_arguments():
     return parser.parse_args()
 
 
+def display_message(message, silent):
+    if not silent:
+        print(message)
+
+
 def main():
     args = parse_arguments()
 
-    if args.silent:
-        return
-
     if args.reverse is not None:
-        print("Recovery simulation mode.")
+        display_message("Recovery simulation mode.", args.silent)
     else:
-        print("Encryption simulation mode.")
-
+        display_message("Encryption simulation mode.", args.silent)
 
 main()
