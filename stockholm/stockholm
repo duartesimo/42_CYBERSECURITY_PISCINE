@@ -1,0 +1,46 @@
+#!/usr/bin/env python3
+
+import argparse
+
+VERSION = "1.0.0"
+
+def parse_arguments():
+    parser = argparse.ArgumentParser(
+        prog="stockholm",
+        description="Educational ransomware simulation."
+    )
+
+    parser.add_argument(
+        "-v", "--version",
+        action="version",
+        version=f"%(prog)s {VERSION}"
+    )
+
+    parser.add_argument(
+        "-r", "--reverse",
+        metavar="KEY",
+        help="Reverse the simulation using the provided key."
+    )
+
+    parser.add_argument(
+        "-s", "--silent",
+        action="store_true",
+        help="Run without displaying normal output."
+    )
+
+    return parser.parse_args()
+
+
+def main():
+    args = parse_arguments()
+
+    if args.silent:
+        return
+
+    if args.reverse is not None:
+        print("Recovery simulation mode.")
+    else:
+        print("Encryption simulation mode.")
+
+
+main()
