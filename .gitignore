@@ -16,3 +16,7 @@ scorpion_samples/
 *.hex
 ft_otp.key
 .encryption.key
+
+# Reverse me
+/reverse_me/binary/
+/reverse_me/binary.tgz
