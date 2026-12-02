@@ -12,6 +12,8 @@ RUN chmod +x /app/stockholm
 
 RUN useradd -m -s /bin/bash student
 
+COPY stockholm_samples.zip /app/stockholm_samples.zip
+
 USER student
 
 WORKDIR /home/student
