@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+from scapy.all import conf, get_if_addr, get_if_hwaddr
 import argparse
 import ipaddress
 import re
@@ -32,8 +33,21 @@ def validate_mac(value):
 
     return value
 
+def display_interface_info(interface):
+    print(f"Interface: {interface}")
+    print(f"Local IP: {get_if_addr(interface)}")
+    print(f"Local MAC: {get_if_hwaddr(interface)}")
+
 def main():
     args = parse_arguments()
+
+    conf.use_pcap = True
+
+    if not conf.use_pcap:
+        print("Error: libpcap unavailable.")
+        return
+
+    display_interface_info("eth0")
 
     print(f"Source IP: {args.ip_src}")
     print(f"Source MAC: {args.mac_src}")
