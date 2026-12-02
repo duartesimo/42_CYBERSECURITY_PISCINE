@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from scapy.all import conf, get_if_addr, get_if_hwaddr
+from scapy.all import conf, get_if_addr, get_if_hwaddr, sniff
 import argparse
 import ipaddress
 import re
@@ -38,6 +38,17 @@ def display_interface_info(interface):
     print(f"Local IP: {get_if_addr(interface)}")
     print(f"Local MAC: {get_if_hwaddr(interface)}")
 
+def capture_packets(interface):
+    print(f"Listening on {interface}...")
+
+    sniff(
+        iface=interface,
+        filter="icmp",
+        prn=lambda packet: packet.summary(),
+        store=False,
+        timeout=30
+    )
+
 def main():
     args = parse_arguments()
 
@@ -54,6 +65,7 @@ def main():
     print(f"Target IP: {args.ip_target}")
     print(f"Target MAC: {args.mac_target}")
 
+    capture_packets("eth0")
 
 if __name__ == "__main__":
     main()
