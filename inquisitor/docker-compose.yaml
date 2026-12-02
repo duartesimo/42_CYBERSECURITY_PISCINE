@@ -1,0 +1,30 @@
+services:
+  client:
+    build: .
+    container_name: client
+    stdin_open: true
+    tty: true
+    networks:
+      - lab
+
+  server:
+    build: .
+    container_name: server
+    command: python /app/ftp_server.py
+    stdin_open: true
+    tty: true
+    networks:
+      - lab
+
+  inquisitor:
+    build: .
+    container_name: inquisitor
+    stdin_open: true
+    tty: true
+    networks:
+      - lab
+
+networks:
+  lab:
+    name: inquisitor_network
+    internal: true
