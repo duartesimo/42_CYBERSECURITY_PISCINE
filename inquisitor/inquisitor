@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 
-from scapy.all import conf, get_if_addr, get_if_hwaddr, sniff, ARP, Ether, sendp
+from scapy.all import conf, get_if_addr, get_if_hwaddr, sniff, ARP, Ether, Raw, TCP, sendp
 import argparse
 import ipaddress
 import re
@@ -61,11 +61,20 @@ def restore_arp(args, interface):
     send_arp_packet(packet_to_src, interface)
     send_arp_packet(packet_to_target, interface)
 
+def inspect_ftp_packet(packet):
+    if TCP not in packet or Raw not in packet or packet[TCP].dport != 21:
+        return
+
+    for line in packet[Raw].load.split(b"\r\n")[:-1]:
+        command, _, filename = line.partition(b" ")
+        if command.upper() in (b"RETR", b"STOR", b"APPE") and filename:
+            print(f"FTP file detected: {filename.decode('utf-8', errors='replace')}", flush=True)
+
 def capture_packets(interface):
     sniff(
         iface=interface,
         filter="tcp port 21",
-        prn=lambda packet: packet.show(),
+        prn=inspect_ftp_packet,
         store=False,
         timeout=2
     )
