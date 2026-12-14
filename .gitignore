@@ -26,3 +26,4 @@ ft_otp.key
 
 # Vaccine
 archive.json
+vaccine/tests/database.db
