@@ -1,8 +1,10 @@
 #!/usr/bin/env python3
 
+from urllib.parse import urlparse
 import argparse
 import json
 import os
+import requests
 
 # Parse command-line arguments
 def parse_arguments():
@@ -13,6 +15,24 @@ def parse_arguments():
     parser.add_argument("-X", type=str.upper, choices=["GET", "POST"], default="GET")
 
     return parser.parse_args()
+
+# Validate URL
+def validate_url(url):
+    try:
+        parts = urlparse(url)
+
+        if parts.scheme not in ("http", "https"):
+            return False
+
+        if not parts.hostname:
+            return False
+
+        parts.port
+
+    except ValueError:
+        return False
+
+    return True
 
 # Save result to archive file
 def save_result(file, result):
@@ -34,9 +54,29 @@ def save_result(file, result):
         print(f"Archive error: {error}")
         return False
 
+# Send HTTP request to the local server
+def send_request(method):
+    url = "http://127.0.0.1:8000/"
+    params = {"id": "1"}
+
+    try:
+        if method == "GET":
+            return requests.get(url, params=params, timeout=10, allow_redirects=False)
+        elif method == "POST":
+            return requests.post(url, data=params, timeout=10, allow_redirects=False)
+
+    except requests.RequestException as error:
+        print(f"Request error: {error}")
+
+    return None
+
 # Main function
 def main():
     args = parse_arguments()
+
+    if not validate_url(args.url):
+        print("Invalid URL")
+        return
 
     result = {
         "url": args.url,
