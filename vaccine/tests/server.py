@@ -1,7 +1,22 @@
 from http.server import HTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
 import json
+import sqlite3
 
+# Find user by ID
+def find_user(user_id):
+    connection = sqlite3.connect("tests/database.db")
+    cursor = connection.cursor()
+
+    cursor.execute(
+        "SELECT id, username, email FROM users WHERE id = ?",
+        (user_id,)
+    )
+
+    user = cursor.fetchone()
+    connection.close()
+
+    return user
 
 class TestServer(BaseHTTPRequestHandler):
 
@@ -16,9 +31,21 @@ class TestServer(BaseHTTPRequestHandler):
     def do_GET(self):
         params = parse_qs(urlparse(self.path).query)
 
+        if "id" not in params:
+            self.send_json({"error": "Missing id"})
+            return
+
+        user_id = params["id"][0]
+        user = find_user(user_id)
+
+        if user is None:
+            self.send_json({"error": "User not found"})
+            return
+
         self.send_json({
-            "method": "GET",
-            "parameters": params
+            "id": user[0],
+            "username": user[1],
+            "email": user[2]
         })
 
     # Handle POST request
