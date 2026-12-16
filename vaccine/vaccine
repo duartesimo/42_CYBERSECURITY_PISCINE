@@ -43,6 +43,10 @@ def save_result(file, result):
             with open(file, "r") as f:
                 results = json.load(f)
 
+        if not isinstance(results, list):
+            print("Invalid archive format")
+            return False
+
         results.append(result)
 
         with open(file, "w") as f:
